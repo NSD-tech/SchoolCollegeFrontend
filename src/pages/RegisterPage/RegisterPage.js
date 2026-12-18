@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { registerUser } from '../../features/auth/authService';
 import { Link } from 'react-router-dom';
 const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
@@ -15,6 +16,8 @@ import {
 } from 'lucide-react';
 
 export default function RegisterPage() {
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -31,16 +34,33 @@ export default function RegisterPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (formData.password !== formData.confirmPassword) {
-      alert('Passwords do not match!');
+      setMessage('Passwords do not match.');
       return;
     }
-
-    console.log('Registration Data:', formData);
-    alert('Registration form submitted!');
+    setSubmitting(true);
+    setMessage('Creating your account...');
+    try {
+      const result = await registerUser({
+        firstName: formData.firstName,
+        lastName: formData.lastName || null,
+        email: formData.email,
+        mobile: formData.mobile,
+        password: formData.password,
+      });
+      if (!result?.isSuccess) {
+        setMessage(result?.message || 'Registration failed.');
+        return;
+      }
+      setMessage(result.message || 'Account created successfully. You can now log in.');
+      setFormData({ firstName: '', lastName: '', email: '', mobile: '', password: '', confirmPassword: '' });
+    } catch (error) {
+      setMessage(error.response?.data?.message || error.message || 'Unable to connect to the registration API.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -207,11 +227,12 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <button type="submit" className="register-submit-btn">
+            <button type="submit" className="register-submit-btn" disabled={submitting}>
               <UserRoundPlus size={20} />
-              Create Account
+              {submitting ? "Creating account..." : "Create Account"}
             </button>
 
+            {message && <p className="login-message" role="status">{message}</p>}
           </form>
 
           <div className="register-login-link">
