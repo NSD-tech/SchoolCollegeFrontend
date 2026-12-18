@@ -1,7 +1,7 @@
 import apiClient from '../../services/apiClient';
 
 export async function submitAdmissionEnquiry(payload) {
-  const nameParts = (payload.studentName || '').trim().split(/\\s+/);
+  const nameParts = (payload.studentName || '').trim().split(/\s+/);
   const request = {
     firstName: nameParts.shift() || '',
     lastName: nameParts.join(' ') || null,
