@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { loginUser } from '../../features/auth/authService';
 import {
   GraduationCap,
   UserRound,
@@ -24,6 +25,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -34,21 +36,22 @@ export default function LoginPage() {
     setMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!formData.email || !formData.password) {
       setMessage('Please enter your email and password.');
       return;
     }
-
-    // Frontend validation only. API authentication will be connected later.
-    console.log('Login Data:', {
-      ...formData,
-      rememberMe
-    });
-
-    setMessage('Form validated successfully. Login API connection is pending.');
+    setSubmitting(true);
+    setMessage('Signing in...');
+    try {
+      const result = await loginUser({ email: formData.email, password: formData.password });
+      setMessage(result?.isSuccess ? 'Login successful.' : (result?.message || 'Login failed.'));
+    } catch (error) {
+      setMessage(error.response?.data?.message || error.message || 'Unable to connect to the login API.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleForgotPassword = (e) => {
@@ -213,9 +216,9 @@ export default function LoginPage() {
             )}
 
             {/* LOGIN BUTTON */}
-            <button type="submit" className="register-submit-btn">
+            <button type="submit" className="register-submit-btn" disabled={submitting}>
               <LogIn size={20} />
-              Login to Account
+              {submitting ? "Signing in..." : "Login to Account"}
             </button>
 
           </form>
