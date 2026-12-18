@@ -2,8 +2,6 @@
 import React, { useState } from 'react';
 import { registerUser } from '../../features/auth/authService';
 import { Link } from 'react-router-dom';
-const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
-
 import {
   GraduationCap,
   UserRound,
@@ -14,6 +12,8 @@ import {
   Bell,
   BookOpen
 } from 'lucide-react';
+
+const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
 export default function RegisterPage() {
   const [message, setMessage] = useState('');
