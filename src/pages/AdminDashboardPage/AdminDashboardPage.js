@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { CalendarDays, ImagePlus, Pencil, Plus, RefreshCw, Trash2, Upload, X } from 'lucide-react';
+import { CalendarDays, ImagePlus, Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import PageIntro from '../../components/common/PageIntro';
 import { useNotification } from '../../components/common/NotificationProvider';
 import { logoutUser } from '../../features/auth/authService';
@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
     finally { setLoading(false); }
   }, [notify]);
 
-  useEffect(() => { loadItems(); }, [loadItems]);
+  useEffect(() => { if (user?.role?.toLowerCase() === 'admin') loadItems(); }, [loadItems, user?.role]);
 
   const change = (event) => {
     const { name, value, type, checked } = event.target;
