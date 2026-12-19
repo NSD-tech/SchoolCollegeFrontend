@@ -23,24 +23,19 @@ export default function HomePage() {
     navigate(location.pathname, { replace: true, state: {} });
   }, [location.key, location.pathname, location.state, navigate, notify]);
 
-  return () => window.clearTimeout(timeoutId);
-  }, [location.key, location.pathname, location.state, navigate]);
-
   return (
-    <>
-      <main>
-        <HeroSlider />
-        <HighlightsSection />
-        <AboutSection />
-        <AcademicsSection />
-        <FacilitiesSection />
-        <GalleryPreview />
-        <AdmissionBanner />
-        <section className="container enquiry-section" id="enquiry">
-          <SectionTitle eyebrow="GET IN TOUCH" title="Start Your Admission Enquiry" />
-          <AdmissionEnquiryForm />
-        </section>
-      </main>
-    </>
+    <main>
+      <HeroSlider />
+      <HighlightsSection />
+      <AboutSection />
+      <AcademicsSection />
+      <FacilitiesSection />
+      <GalleryPreview />
+      <AdmissionBanner />
+      <section className="container enquiry-section" id="enquiry">
+        <SectionTitle eyebrow="GET IN TOUCH" title="Start Your Admission Enquiry" />
+        <AdmissionEnquiryForm />
+      </section>
+    </main>
   );
 }
