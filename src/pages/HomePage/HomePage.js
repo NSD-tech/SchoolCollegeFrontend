@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useNotification } from '../../components/common/NotificationProvider';
 import HeroSlider from '../../components/home/HeroSlider';
 import HighlightsSection from '../../components/home/HighlightsSection';
 import AboutSection from '../../components/home/AboutSection';
@@ -13,45 +14,20 @@ import AdmissionEnquiryForm from '../../features/admissions/AdmissionEnquiryForm
 export default function HomePage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [notification, setNotification] = useState(location.state?.notification || '');
+  const notify = useNotification();
 
   useEffect(() => {
     const message = location.state?.notification;
     if (!message) return;
+    notify(message, 'success');
+    navigate(location.pathname, { replace: true, state: {} });
+  }, [location.key, location.pathname, location.state, navigate, notify]);
 
-    setNotification(message);
-    const timeoutId = window.setTimeout(() => {
-      setNotification('');
-      navigate(location.pathname, { replace: true, state: {} });
-    }, 4000);
-
-    return () => window.clearTimeout(timeoutId);
+  return () => window.clearTimeout(timeoutId);
   }, [location.key, location.pathname, location.state, navigate]);
 
   return (
     <>
-      {notification && (
-        <div
-          role="status"
-          aria-live="polite"
-          style={{
-            position: 'fixed',
-            top: '18px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 2000,
-            background: '#e8f7ee',
-            color: '#14532d',
-            border: '1px solid #86c99c',
-            borderRadius: '8px',
-            padding: '14px 22px',
-            boxShadow: '0 4px 18px rgba(0,0,0,0.18)',
-            fontWeight: 600
-          }}
-        >
-          {notification}
-        </div>
-      )}
       <main>
         <HeroSlider />
         <HighlightsSection />
