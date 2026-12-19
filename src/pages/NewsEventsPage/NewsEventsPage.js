@@ -4,7 +4,7 @@ import PageIntro from '../../components/common/PageIntro';
 import { getNewsEvents } from '../../features/news/newsService';
 import { useNotification } from '../../components/common/NotificationProvider';
 
-const apiOrigin = (process.env.REACT_APP_API_BASE_URL || 'https://localhost:7212/api').replace(/\\/api\\/?$/, '');
+const apiOrigin = (process.env.REACT_APP_API_BASE_URL || 'https://localhost:7212/api').split('/api')[0];
 
 function formatDate(value) {
   if (!value) return 'Date to be announced';
