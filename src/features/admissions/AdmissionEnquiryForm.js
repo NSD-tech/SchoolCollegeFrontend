@@ -25,8 +25,8 @@ export default function AdmissionEnquiryForm() {
       await submitAdmissionEnquiry(values);
       notify('Thank you! Your enquiry has been submitted.', 'success');
       setValues(initialValues);
-    } catch {
-      setStatus({ type: 'error', message: 'Could not submit. Check that the backend is running and try again.' });
+    } catch (error) {
+      notify(error.response?.data?.message || 'Could not submit. Check that the backend is running and try again.', 'error');
     } finally { setSubmitting(false); }
   }
   return <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
