@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { registerUser } from '../../features/auth/authService';
+import { useNotification } from '../../components/common/NotificationProvider';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -16,7 +17,7 @@ import {
 const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
 export default function RegisterPage() {
-  const [message, setMessage] = useState('');
+  const notify = useNotification();
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -37,11 +38,11 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      setMessage('Passwords do not match.');
+      notify('Passwords do not match.', 'error');
       return;
     }
     setSubmitting(true);
-    setMessage('Creating your account...');
+    notify('Creating your account...', 'info');
     try {
       const result = await registerUser({
         firstName: formData.firstName,
@@ -51,13 +52,13 @@ export default function RegisterPage() {
         password: formData.password,
       });
       if (!result?.isSuccess) {
-        setMessage(result?.message || 'Registration failed.');
+        notify(result?.message || 'Registration failed.', 'error');
         return;
       }
-      setMessage(result.message || 'Account created successfully. You can now log in.');
+      notify(result.message || 'Account created successfully. You can now log in.', 'success');
       setFormData({ firstName: '', lastName: '', email: '', mobile: '', password: '', confirmPassword: '' });
     } catch (error) {
-      setMessage(error.response?.data?.message || error.message || 'Unable to connect to the registration API.');
+      notify(error.response?.data?.message || error.message || 'Unable to connect to the registration API.', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -232,7 +233,7 @@ export default function RegisterPage() {
               {submitting ? "Creating account..." : "Create Account"}
             </button>
 
-            {message && <p className="login-message" role="status">{message}</p>}
+
           </form>
 
           <div className="register-login-link">
