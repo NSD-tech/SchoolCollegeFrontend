@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { submitAdmissionEnquiry } from './admissionService';
 import { validateAdmissionForm } from './admissionValidation';
-import useFormStatus from '../../hooks/useFormStatus';
+import { useNotification } from '../../components/common/NotificationProvider';
 
 const initialValues = { studentName: '', parentName: '', email: '', mobile: '', course: '', session: '2026-27', message: '', consent: false };
 
@@ -9,7 +9,7 @@ export default function AdmissionEnquiryForm() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const { status, setStatus } = useFormStatus();
+  const notify = useNotification();
   function update(event) {
     const { name, value, type, checked } = event.target;
     setValues(current => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
@@ -20,10 +20,10 @@ export default function AdmissionEnquiryForm() {
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length) return;
     setSubmitting(true);
-    setStatus({ type: 'info', message: 'Submitting enquiry...' });
+    notify('Submitting enquiry...', 'info');
     try {
       await submitAdmissionEnquiry(values);
-      setStatus({ type: 'success', message: 'Thank you! Your enquiry has been submitted.' });
+      notify('Thank you! Your enquiry has been submitted.', 'success');
       setValues(initialValues);
     } catch {
       setStatus({ type: 'error', message: 'Could not submit. Check that the backend is running and try again.' });
@@ -39,6 +39,6 @@ export default function AdmissionEnquiryForm() {
     <textarea name="message" rows="3" placeholder="Message (optional)" value={values.message} onChange={update} />
     <div className="consent-wrap"><label className="consent"><input type="checkbox" name="consent" checked={values.consent} onChange={update} /> I agree to be contacted about this enquiry.</label>{errors.consent && <small className="field-error">{errors.consent}</small>}</div>
     <button className="btn btn-green" type="submit" disabled={submitting}>{submitting ? 'Submitting...' : 'Submit Enquiry'}</button>
-    {status.message && <p className={`form-status ${status.type}`} role="status">{status.message}</p>}
+
   </form>;
 }
