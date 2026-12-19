@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginUser } from '../../features/auth/authService';
+import { useNotification } from '../../components/common/NotificationProvider';
 import {
   GraduationCap,
   UserRound,
@@ -18,6 +19,7 @@ const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const notify = useNotification();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -25,7 +27,6 @@ export default function LoginPage() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
@@ -34,26 +35,27 @@ export default function LoginPage() {
       [e.target.name]: e.target.value
     });
 
-    setMessage('');
+
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.email || !formData.password) {
-      setMessage('Please enter your email and password.');
+      notify('Please enter your email and password.', 'error');
       return;
     }
     setSubmitting(true);
-    setMessage('Signing in...');
+    notify('Signing in...', 'info');
     try {
       const result = await loginUser({ email: formData.email, password: formData.password });
       if (result?.isSuccess) {
-        navigate('/', { state: { notification: 'Login successful! Welcome back.' } });
+        notify('Login successful! Welcome back.', 'success');
+        navigate('/');
       } else {
-        setMessage(result?.message || 'Login failed.');
+        notify(result?.message || 'Login failed.', 'error');
       }
     } catch (error) {
-      setMessage(error.response?.data?.message || error.message || 'Unable to connect to the login API.');
+      notify(error.response?.data?.message || error.message || 'Unable to connect to the login API.', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -61,7 +63,7 @@ export default function LoginPage() {
 
   const handleForgotPassword = (e) => {
     e.preventDefault();
-    setMessage('Password recovery will be available soon.');
+    notify('Password recovery will be available soon.', 'info');
   };
 
   return (
@@ -212,13 +214,6 @@ export default function LoginPage() {
                 Forgot Password?
               </a>
             </div>
-
-            {/* MESSAGE */}
-            {message && (
-              <p className="login-message" role="status">
-                {message}
-              </p>
-            )}
 
             {/* LOGIN BUTTON */}
             <button type="submit" className="register-submit-btn" disabled={submitting}>
