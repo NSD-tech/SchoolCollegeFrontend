@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { loginUser } from '../../features/auth/authService';
 import {
   GraduationCap,
@@ -17,6 +17,7 @@ import {
 const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
 export default function LoginPage() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -46,7 +47,11 @@ export default function LoginPage() {
     setMessage('Signing in...');
     try {
       const result = await loginUser({ email: formData.email, password: formData.password });
-      setMessage(result?.isSuccess ? 'Login successful.' : (result?.message || 'Login failed.'));
+      if (result?.isSuccess) {
+        navigate('/', { state: { notification: 'Login successful! Welcome back.' } });
+      } else {
+        setMessage(result?.message || 'Login failed.');
+      }
     } catch (error) {
       setMessage(error.response?.data?.message || error.message || 'Unable to connect to the login API.');
     } finally {
