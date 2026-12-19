@@ -16,14 +16,17 @@ export default function HomePage() {
   const [notification, setNotification] = useState(location.state?.notification || '');
 
   useEffect(() => {
-    if (!location.state?.notification) return;
+    const message = location.state?.notification;
+    if (!message) return;
 
-    setNotification(location.state.notification);
-    navigate(location.pathname, { replace: true, state: {} });
+    setNotification(message);
+    const timeoutId = window.setTimeout(() => {
+      setNotification('');
+      navigate(location.pathname, { replace: true, state: {} });
+    }, 4000);
 
-    const timeoutId = window.setTimeout(() => setNotification(''), 4000);
     return () => window.clearTimeout(timeoutId);
-  }, [location, navigate]);
+  }, [location.key, location.pathname, location.state, navigate]);
 
   return (
     <>
