@@ -36,8 +36,6 @@ export default function AdminDashboardPage() {
   const [form, setForm] = useState(emptyForm);
   const [preview, setPreview] = useState('');
 
-  if (!user || user.role?.toLowerCase() !== 'admin') return <Navigate to="/admin/login" replace />;
-
   const loadItems = useCallback(async () => {
     setLoading(true);
     try { setItems(await getAdminNewsEvents()); }
@@ -164,6 +162,8 @@ export default function AdminDashboardPage() {
       notify(error.response?.data?.message || 'Could not update publish status.', 'error');
     }
   };
+
+  if (!user || user.role?.toLowerCase() !== 'admin') return <Navigate to="/admin/login" replace />;
 
   return (
     <main className="container content-page admin-news-page">
