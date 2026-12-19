@@ -427,3 +427,52 @@
 }
 
 
+
+
+/* Shared top-of-screen notifications */
+.app-notification {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: min(520px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+  font-size: 14px;
+  font-weight: 600;
+  animation: notification-enter .22s ease-out;
+}
+.app-notification.success { background: #e8f7ee; color: #14532d; border-color: #86c99c; }
+.app-notification.error { background: #fff0f0; color: #991b1b; border-color: #f3a4a4; }
+.app-notification.info { background: #eef5ff; color: #1e40af; border-color: #a8c5f5; }
+.app-notification-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: currentColor;
+  color: white;
+  font-size: 14px;
+  line-height: 1;
+}
+.app-notification button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+@keyframes notification-enter {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
