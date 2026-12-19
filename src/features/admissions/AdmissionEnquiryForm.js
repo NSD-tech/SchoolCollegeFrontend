@@ -18,7 +18,10 @@ export default function AdmissionEnquiryForm() {
     event.preventDefault();
     const validationErrors = validateAdmissionForm(values);
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length) return;
+    if (Object.keys(validationErrors).length) {
+      notify(Object.values(validationErrors)[0], 'error');
+      return;
+    }
     setSubmitting(true);
     notify('Submitting enquiry...', 'info');
     try {
