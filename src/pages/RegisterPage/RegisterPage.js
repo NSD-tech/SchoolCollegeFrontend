@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { registerUser } from '../../features/auth/authService';
 import { useNotification } from '../../components/common/NotificationProvider';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   GraduationCap,
   UserRound,
@@ -18,6 +18,7 @@ const schoolImage = `${process.env.PUBLIC_URL}/Images/School_student_image.jpg`;
 
 export default function RegisterPage() {
   const notify = useNotification();
+  const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -55,8 +56,9 @@ export default function RegisterPage() {
         notify(result?.message || 'Registration failed.', 'error');
         return;
       }
-      notify(result.message || 'Account created successfully. You can now log in.', 'success');
+      notify(result.message || 'Account created successfully. Please log in.', 'success');
       setFormData({ firstName: '', lastName: '', email: '', mobile: '', password: '', confirmPassword: '' });
+      navigate('/login');
     } catch (error) {
       notify(error.response?.data?.message || error.message || 'Unable to connect to the registration API.', 'error');
     } finally {
