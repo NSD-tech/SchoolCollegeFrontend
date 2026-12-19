@@ -16,7 +16,7 @@ export default function Footer() {
       notify('Subscribed successfully.', 'success');
       setEmail('');
     } catch {
-      setStatus('Could not subscribe. Please check the API connection.');
+      notify('Could not subscribe. Please check the API connection.', 'error');
     }
   }
 
