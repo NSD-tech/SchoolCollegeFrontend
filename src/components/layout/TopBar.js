@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import siteConfig from '../../utils/siteConfig';
 
 export default function TopBar() {
@@ -13,9 +13,9 @@ export default function TopBar() {
           <span><MapPin size={12} /> {siteConfig.address}</span>
         </div>
         <div className="top-links">
-          <Link to="/news">News & Events</Link>
-          <Link to="/contact">Contact</Link>
-          <Link className="top-admission" to="/admissions">Admission Open</Link>
+          <NavLink to="/news" className={({ isActive }) => isActive ? "top-link-active" : ""}>News & Events</NavLink>
+          <NavLink to="/contact" className={({ isActive }) => isActive ? "top-link-active" : ""}>Contact</NavLink>
+          <NavLink className={({ isActive }) => isActive ? "top-admission top-link-active" : "top-admission"} to="/admissions">Admission Open</NavLink>
         </div>
       </div>
     </div>
