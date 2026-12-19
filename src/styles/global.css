@@ -476,3 +476,77 @@
   from { opacity: 0; transform: translate(-50%, -10px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+
+/* Highlight the current topbar route, not the default Admissions link */
+.top-links a.top-link-active {
+  background: var(--gold);
+  color: #17231e;
+  padding: 10px 15px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 10px;
+}
+.top-links a.top-admission:not(.top-link-active) {
+  background: transparent;
+  color: #fff;
+  padding: 10px 15px;
+}
+.news-events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: 35px;
+}
+.news-event-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 4px 16px #0000000a;
+}
+.news-event-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: var(--paper);
+}
+.news-event-image-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.news-event-content { padding: 20px; }
+.news-event-category {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #987322;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.news-event-content h2 {
+  margin: 0 0 10px;
+  color: var(--deep);
+  font: 700 22px 'Playfair Display', Georgia, serif;
+}
+.news-event-content p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.news-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.news-event-meta span { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 760px) {
+  .news-events-grid { grid-template-columns: 1fr; }
+}
