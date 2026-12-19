@@ -4,6 +4,8 @@ import PageIntro from '../../components/common/PageIntro';
 import { getNewsEvents } from '../../features/news/newsService';
 import { useNotification } from '../../components/common/NotificationProvider';
 
+const apiOrigin = (process.env.REACT_APP_API_BASE_URL || 'https://localhost:7212/api').split('/api')[0];
+
 function formatDate(value) {
   if (!value) return 'Date to be announced';
   const date = new Date(value);
@@ -65,7 +67,7 @@ export default function NewsEventsPage() {
           {items.map((item) => (
             <article className="news-event-card" key={item.id || item.Id || item.title || item.Title}>
               {item.imagePath || item.ImagePath ? (
-                <img className="news-event-image" src={item.imagePath || item.ImagePath} alt={item.title || item.Title || 'School event'} />
+                <img className="news-event-image" src={String(item.imagePath || item.ImagePath).startsWith('http') ? (item.imagePath || item.ImagePath) : `${apiOrigin}${item.imagePath || item.ImagePath}`} alt={item.title || item.Title || 'School event'} />
               ) : (
                 <div className="news-event-image news-event-image-placeholder"><Newspaper size={34} /></div>
               )}
